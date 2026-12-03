@@ -1,0 +1,27 @@
+class Solution {
+public:
+    string convert(string s, int numRows) {
+        if (numRows == 1 || numRows >= static_cast<int>(s.size())) {
+            return s;
+        }
+
+        vector<string> rows(numRows);
+        int curr_row = 0;
+        bool going_down = false;
+
+        for (char c : s) {
+            rows[curr_row] += c;
+            if (curr_row == 0 || curr_row == numRows - 1) {
+                going_down = !going_down;
+            }
+            curr_row += going_down ? 1 : -1;
+        }
+
+        string result;
+        result.reserve(s.size());
+        for (const string& row : rows) {
+            result += row;
+        }
+        return result;
+    }
+};
