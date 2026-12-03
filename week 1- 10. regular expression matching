@@ -1,0 +1,39 @@
+class Solution {
+public:
+    bool isMatch(string s, string p) {
+        int m = static_cast<int>(s.size());
+        int n = static_cast<int>(p.size());
+
+        vector<vector<bool>> dp(m + 1, vector<bool>(n + 1, false));
+        dp[0][0] = true;
+
+        // Patterns like "a*", "a*b*" can match an empty string s
+        for (int j = 2; j <= n; ++j) {
+            if (p[j - 1] == '*') {
+                dp[0][j] = dp[0][j - 2];
+            }
+        }
+
+        for (int i = 1; i <= m; ++i) {
+            for (int j = 1; j <= n; ++j) {
+                if (p[j - 1] == '*') {
+                    // 0 occurrences of preceding char p[j - 2]
+                    bool zero_occ = (j >= 2) ? dp[i][j - 2] : false;
+
+                    // 1 or more occurrences if current char matches p[j - 2]
+                    bool one_or_more = false;
+                    if (j >= 2 && (p[j - 2] == s[i - 1] || p[j - 2] == '.')) {
+                        one_or_more = dp[i - 1][j];
+                    }
+
+                    dp[i][j] = zero_occ || one_or_more;
+                } else {
+                    bool char_match = (p[j - 1] == s[i - 1] || p[j - 1] == '.');
+                    dp[i][j] = char_match && dp[i - 1][j - 1];
+                }
+            }
+        }
+
+        return dp[m][n];
+    }
+};
