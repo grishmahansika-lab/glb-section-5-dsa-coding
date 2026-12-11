@@ -1,0 +1,68 @@
+class Solution {
+public:
+    vector<vector<int>> fourSum(vector<int>& nums, int target) {
+        vector<vector<int>> result;
+        int n = static_cast<int>(nums.size());
+        if (n < 4) {
+            return result;
+        }
+
+        sort(nums.begin(), nums.end());
+        long long target_ll = static_cast<long long>(target);
+
+        for (int i = 0; i < n - 3; ++i) {
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            long long min_i = 1LL * nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3];
+            if (min_i > target_ll) {
+                break;
+            }
+            long long max_i = 1LL * nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1];
+            if (max_i < target_ll) {
+                continue;
+            }
+
+            for (int j = i + 1; j < n - 2; ++j) {
+                if (j > i + 1 && nums[j] == nums[j - 1]) {
+                    continue;
+                }
+
+                long long min_j = 1LL * nums[i] + nums[j] + nums[j + 1] + nums[j + 2];
+                if (min_j > target_ll) {
+                    break;
+                }
+                long long max_j = 1LL * nums[i] + nums[j] + nums[n - 2] + nums[n - 1];
+                if (max_j < target_ll) {
+                    continue;
+                }
+
+                int left = j + 1;
+                int right = n - 1;
+
+                while (left < right) {
+                    long long sum = 1LL * nums[i] + nums[j] + nums[left] + nums[right];
+                    if (sum == target_ll) {
+                        result.push_back({nums[i], nums[j], nums[left], nums[right]});
+                        ++left;
+                        --right;
+
+                        while (left < right && nums[left] == nums[left - 1]) {
+                            ++left;
+                        }
+                        while (left < right && nums[right] == nums[right + 1]) {
+                            --right;
+                        }
+                    } else if (sum < target_ll) {
+                        ++left;
+                    } else {
+                        --right;
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+};
